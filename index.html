@@ -239,12 +239,6 @@ footer{display:flex;justify-content:center;gap:4px 28px;flex-wrap:wrap;text-alig
   footer{justify-content:center;text-align:center;font-size:12px;background-position:center top}
   footer .tag{display:none}
 }
-@media (prefers-reduced-motion:reduce){
-  .t.flip .fu,.t.flip .fd,.t.flip .fu::after,.t.flip .fd::after{animation:none!important}
-  .show-in{animation:swap .25s ease-out backwards}
-  .question.show-in em,.board.lit .lamp{animation:none}
-  .go,.result > *,.result,.actions{transition:none}
-}
 </style>
 </head>
 <body>
@@ -326,7 +320,8 @@ const N = 7;
 const $ = id => document.getElementById(id);
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 const pickNot = (a, prev) => { let v; do v = rnd(a); while (a.length > 1 && v === prev); return v; };
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 굴리는 효과가 이 앱의 핵심이라 윈도우 "애니메이션 효과 끔"(학교 컴에 흔함)이어도 그대로 돌린다 */
+const reduce = false;
 const POOL = [...new Set([...ITEMS.pet, ...ITEMS.school, ...ITEMS.cup, ...TECHS.map(t=>t.name)].join("").replace(/[\s()]/g,""))];
 const isPunct = c => c === "(" || c === ")";
 
